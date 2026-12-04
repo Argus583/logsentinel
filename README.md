@@ -67,6 +67,34 @@ Top suspicious IPs:
 | `--scan-window MIN` | `1` | Time window for scan detection, minutes |
 | `--fail-on low\|medium\|high` | – | Exit with code 2 if a finding of this level or higher exists |
 
+## SIEM Dashboard
+
+LogSentinel also ships with an interactive web dashboard — upload a log file and get charts, a findings table and top suspicious IPs in the browser.
+
+![Dashboard preview](docs/report-screenshot.png)
+
+**Run the dashboard:**
+
+```bash
+# 1. Install Flask (only needed for the dashboard)
+pip install flask
+
+# 2. Start the server
+python dashboard/app.py
+```
+
+Then open **http://127.0.0.1:5000** in your browser, upload any `.log` file and click **Analyze Log**.
+
+What you see:
+
+| Section | Description |
+| --- | --- |
+| Summary cards | Total requests, findings, high and medium counts |
+| Severity chart | Doughnut chart — high / medium / low distribution |
+| Attack types chart | Bar chart — findings grouped by rule (SQLI, XSS, BRUTE\_FORCE…) |
+| Top suspicious IPs | Visual bar for the five most active attacker IPs |
+| Findings table | Full list with time, IP, MITRE ATT&CK tag, line number and evidence |
+
 ## Project structure
 
 ```
@@ -77,6 +105,11 @@ logsentinel/
 │   ├── detector.py   # signature matching and sliding-window behavioural rules
 │   ├── report.py     # console, JSON and HTML reports
 │   └── __main__.py   # command-line interface
+├── dashboard/
+│   ├── app.py                    # Flask application
+│   └── templates/
+│       ├── index.html            # upload page
+│       └── results.html          # charts and findings
 ├── samples/access.log  # synthetic log with normal traffic and attacks
 ├── tests/              # pytest suite
 └── .github/workflows/tests.yml
