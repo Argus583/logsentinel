@@ -6,6 +6,7 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Sultanbek Talantbekov" }]
 requires-python = ">=3.9"
+dependencies = ["flask>=3.0"]
 
 [project.scripts]
 logsentinel = "logsentinel.__main__:main"
