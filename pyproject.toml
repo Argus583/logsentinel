@@ -1,0 +1,15 @@
+[project]
+name = "logsentinel"
+version = "1.0.0"
+description = "Detect web attacks in Nginx/Apache access logs, mapped to MITRE ATT&CK and OWASP Top 10"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sultanbek Talantbekov" }]
+requires-python = ">=3.9"
+
+[project.scripts]
+logsentinel = "logsentinel.__main__:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
